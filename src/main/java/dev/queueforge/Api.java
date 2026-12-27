@@ -73,7 +73,7 @@ class Api {
     checkLimit();
     if (db.update(
             """
-UPDATE jobs SET state='WAITING', attempts=0, owner=NULL, error=NULL, due=now(), finished_at=NULL
+UPDATE jobs SET state='DEAD'
 WHERE state='DEAD' AND id=?
 """,
             id)
